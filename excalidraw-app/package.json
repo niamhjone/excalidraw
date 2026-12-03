@@ -43,15 +43,18 @@
   "scripts": {
     "build-node": "node ./scripts/build-node.js",
     "build:app:docker": "cross-env VITE_APP_DISABLE_SENTRY=true vite build",
-    "build:app": "cross-env VITE_APP_GIT_SHA=$VERCEL_GIT_COMMIT_SHA cross-env VITE_APP_ENABLE_TRACKING=true vite build",
+    "build:app": "yarn build:pendo-create && cross-env VITE_APP_GIT_SHA=$VERCEL_GIT_COMMIT_SHA cross-env VITE_APP_ENABLE_TRACKING=true vite build",
+    "build:pendo-create": "pendo build create --manifest=.pendo-build/manifest.json --output=fork/pendo-build.js",
+    "build:pendo-register": "pendo build register --manifest=.pendo-build/manifest.json --apiKey=acab5802-c165-413f-9293-62b38daecba2 --env=io --endpoint=https://data.pendo.io",
     "build:version": "node ../scripts/build-version.js",
-    "build": "yarn build:app && yarn build:version",
-    "start": "yarn && vite",
+    "build": "yarn build:app && yarn build:version && yarn build:pendo-register",
+    "start": "yarn && yarn build:pendo-create && vite",
     "start:production": "yarn build && yarn serve",
     "serve": "npx http-server build -a localhost -p 5001 -o",
     "build:preview": "yarn build && vite preview --port 5000"
   },
   "devDependencies": {
+    "@pendo/web-sdk": "2.352.0",
     "vite-plugin-sitemap": "0.7.1"
   }
 }

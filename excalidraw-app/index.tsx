@@ -5,6 +5,7 @@ import { registerSW } from "virtual:pwa-register";
 import "../excalidraw-app/sentry";
 
 import ExcalidrawApp from "./App";
+import { buildId } from "./fork/pendo-build"; // FORK:
 import { getPendoVisitorId } from "./fork/pendoVisitorId"; // FORK:
 
 // FORK: Novus by Pendo `location` transform, used by `initialize` below.
@@ -29,6 +30,7 @@ window.__EXCALIDRAW_SHA__ = import.meta.env.VITE_APP_GIT_SHA;
 // FORK: Novus by Pendo: initialize once. The app has no sign-in, so the visitor
 // is anonymous unless an id was stored in localStorage (see pendoVisitorId.ts).
 window.pendo?.initialize({
+  buildId,
   visitor: { id: getPendoVisitorId() },
   location: {
     transforms: [
