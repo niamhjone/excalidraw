@@ -17,6 +17,7 @@ interface Window {
    */
   pendo?: {
     initialize: (options: {
+      buildId?: string;
       visitor: { id: string };
       location?: {
         transforms: readonly {

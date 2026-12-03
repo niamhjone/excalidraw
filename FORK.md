@@ -79,6 +79,13 @@ VITE_APP_DISABLE_SENTRY=true yarn build
 - Setting `VITE_APP_DISABLE_SENTRY=true` matches the Vercel environment variable.
 - The build needs a lot of memory. If it dies with an out-of-memory error, run it with `NODE_OPTIONS=--max-old-space-size=4096`.
 
+### Novus build tracking
+
+- `yarn build:app` (and so `yarn build`) first runs `yarn --cwd excalidraw-app build:pendo-create`. It writes the private manifest `excalidraw-app/.pendo-build/manifest.json` and the runtime module `excalidraw-app/fork/pendo-build.js`, which exports only `buildId`. Vite bundles that ID into the app entry.
+- After a successful build, `yarn build` runs `yarn --cwd excalidraw-app build:pendo-register`, which sends the retained manifest to Novus. A failed registration warns and doesn't fail the build. Run `build:pendo-register` again later to retry, with the same manifest.
+- Both generated paths are git-ignored, so a build from a clean checkout is recorded as clean. Never commit, publish, or reformat the manifest. Keep it with the artifact if you store builds for reuse or rollback, and register it again instead of running create for a reused artifact.
+- `yarn start` also runs create so the dev server can resolve the module. Dev builds aren't registered.
+
 ### Serve the production build
 
 ```bash
@@ -99,10 +106,12 @@ yarn start   # http://localhost:3000 by default, or VITE_APP_PORT if set
 
 ### Docker build (optional)
 
-Builds with `yarn build:app:docker` (Sentry disabled) and serves with nginx:
+Builds with `yarn build:app:docker` (Sentry disabled) and serves with nginx. The Docker context leaves out `.git`, so create the Novus build ID on the host first and register it after the image builds:
 
 ```bash
+yarn --cwd excalidraw-app build:pendo-create
 docker build -t excalidraw-fork .
+yarn --cwd excalidraw-app build:pendo-register
 docker run --rm -p 3000:80 excalidraw-fork   # http://localhost:3000
 ```
 
@@ -164,6 +173,8 @@ Add an entry here for every change on `deploy`, with the file(s) and the reason.
 | 2026-10-13 | `.claude/rules/fork.md` (new file) | Fork-specific Claude Code rules, kept separate from upstream's `CLAUDE.md` and `AGENTS.md`. | Lets the fork carry its own agent instructions without conflicting with upstream on sync. |
 | 2026-10-14 | `excalidraw-app/fork/pendoVisitorId.ts` (new file), `excalidraw-app/index.tsx` | `pendo.initialize` takes its visitor id from localStorage key `pendo-visitor-id`, falling back to anonymous. | Lets automation (bots) identify itself to Pendo by writing the key before page load. Unauthenticated, so any browser can set any id. |
 | 2026-10-26 | `excalidraw-app/index.html` | Swap the Novus by Pendo app ID (API key) in the install snippet. No other change to the snippet or to `pendo.initialize`. | Point the deployment at the new Novus app. |
+| 2026-12-03 | `excalidraw-app/index.html` | Swap the Novus by Pendo app ID (API key) in the install snippet again. No other change to the snippet. | Point the deployment at the new Novus app. |
+| 2026-12-03 | `excalidraw-app/package.json`, `yarn.lock`, `excalidraw-app/index.tsx`, `excalidraw-app/fork/pendo-build.d.ts` (new file), `excalidraw-app/.gitignore` (new file), `.eslintignore`, `packages/excalidraw/global.d.ts` | Novus by Pendo build tracking. `@pendo/web-sdk` is a dev dependency for its `pendo` CLI only (the SDK still loads from the CDN snippet). `build:app` runs `pendo build create` before `vite build`, `build` runs `pendo build register` after it, and `pendo.initialize` receives the generated `buildId`. See "Novus build tracking". | Ties analytics to the exact deployed build. |
 
 ## Known items to revisit
 
