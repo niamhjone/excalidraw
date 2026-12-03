@@ -125,7 +125,7 @@ const TextToDiagramContent = ({
         generationAttempts++;
       }
     }
-    trackPendoEvent("ai_diagram_inserted", {
+    trackPendoEvent("AI diagram inserted", {
       insertSource,
       elementCount,
       diagramType: getMermaidDiagramType(mermaidDefinition),
