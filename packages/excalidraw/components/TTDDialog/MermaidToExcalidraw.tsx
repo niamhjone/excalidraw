@@ -226,7 +226,7 @@ const MermaidToExcalidraw = ({
       shouldSaveMermaidDataToStorage: true,
     });
     if (isInserted) {
-      trackPendoEvent("mermaid_diagram_inserted", {
+      trackPendoEvent("Mermaid diagram inserted", {
         source: "mermaid_dialog",
         elementCount: data.current.elements.length,
         diagramType: getMermaidDiagramType(text),
