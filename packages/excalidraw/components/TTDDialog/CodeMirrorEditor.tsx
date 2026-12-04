@@ -229,7 +229,7 @@ const CodeMirrorEditor = ({
   }, [value]);
 
   return (
-    <div
+    <div data-novus-id="global-enter-mermaid-code"
       ref={containerRef}
       className="ttd-dialog-input ttd-dialog-input--codemirror"
     />

@@ -114,7 +114,7 @@ export const TTDDialogInput = ({
 
   if (editorState.type === "fallback") {
     return (
-      <textarea
+      <textarea data-novus-id="global-enter-mermaid-code"
         className="ttd-dialog-input"
         onChange={(e) => onChange(e.target.value)}
         value={input}

@@ -118,7 +118,7 @@ export const LibraryDropdownMenuButton: React.FC<{
             i18nKey="publishSuccessDialog.content"
             authorName={publishLibSuccess!.authorName}
             link={(el) => (
-              <a
+              <a data-novus-id="global-view-the-published-library"
                 href={publishLibSuccess?.url}
                 target="_blank"
                 rel="noopener noreferrer"

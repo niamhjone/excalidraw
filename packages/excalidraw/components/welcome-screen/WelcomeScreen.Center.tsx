@@ -136,7 +136,7 @@ const MenuItemHelp = () => {
   const actionManager = useExcalidrawActionManager();
 
   return (
-    <WelcomeScreenMenuItem
+    <WelcomeScreenMenuItem data-novus-id="canvas-editor-open-help-from-the-welcome-screen"
       onSelect={() => actionManager.executeAction(actionShortcuts)}
       shortcut="?"
       icon={HelpIcon}
@@ -156,7 +156,7 @@ const MenuItemLoadScene = () => {
   }
 
   return (
-    <WelcomeScreenMenuItem
+    <WelcomeScreenMenuItem data-novus-id="canvas-editor-open-a-scene-file-from-the-welcome-screen"
       onSelect={() => actionManager.executeAction(actionLoadScene)}
       shortcut={getShortcutFromShortcutName("loadScene")}
       icon={LoadIcon}
@@ -174,7 +174,7 @@ const MenuItemLiveCollaborationTrigger = ({
 }) => {
   const { t } = useI18n();
   return (
-    <WelcomeScreenMenuItem shortcut={null} onSelect={onSelect} icon={usersIcon}>
+    <WelcomeScreenMenuItem data-novus-id="canvas-editor-open-live-collaboration-from-the-welcome-screen" shortcut={null} onSelect={onSelect} icon={usersIcon}>
       {t("labels.liveCollaboration")}
     </WelcomeScreenMenuItem>
   );

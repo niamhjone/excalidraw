@@ -82,7 +82,7 @@ export const LibraryUnit = memo(
         onPointerLeave={hasName ? hideTooltip : undefined}
         onPointerDown={hasName ? hideTooltip : undefined}
       >
-        <div
+        <div data-novus-id="global-insert-a-library-item"
           className={clsx("library-unit__dragger", {
             "library-unit__pulse": !!isPending,
           })}

@@ -19,7 +19,7 @@ export const AppWelcomeScreen: React.FC<{
       .map((bit, idx) => {
         if (bit === "Excalidraw+") {
           return (
-            <a
+            <a data-novus-id="canvas-editor-open-excalidraw-from-the-welcome-heading"
               style={{ pointerEvents: POINTER_EVENTS.inheritFromUI }}
               href={`${
                 import.meta.env.VITE_APP_PLUS_APP

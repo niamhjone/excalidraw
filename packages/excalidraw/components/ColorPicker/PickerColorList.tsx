@@ -91,7 +91,7 @@ const PickerColorList = ({
         );
 
         return (
-          <button
+          <button data-novus-id="global-pick-a-palette-color"
             ref={colorObj?.colorName === key ? btnRef : undefined}
             tabIndex={-1}
             type="button"
