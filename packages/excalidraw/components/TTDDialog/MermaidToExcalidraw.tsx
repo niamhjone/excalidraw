@@ -226,7 +226,9 @@ const MermaidToExcalidraw = ({
       shouldSaveMermaidDataToStorage: true,
     });
     if (isInserted) {
-      trackPendoEvent("mermaid_diagram_inserted", {
+      // FORK: Pendo track event for Mermaid code converted onto the canvas.
+      // Name must match the registered Pendo track type exactly.
+      trackPendoEvent("Mermaid diagram inserted", {
         source: "mermaid_dialog",
         elementCount: data.current.elements.length,
         diagramType: getMermaidDiagramType(text),
