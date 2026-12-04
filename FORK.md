@@ -175,6 +175,7 @@ Add an entry here for every change on `deploy`, with the file(s) and the reason.
 | 2026-10-26 | `excalidraw-app/index.html` | Swap the Novus by Pendo app ID (API key) in the install snippet. No other change to the snippet or to `pendo.initialize`. | Point the deployment at the new Novus app. |
 | 2026-12-03 | `excalidraw-app/index.html` | Swap the Novus by Pendo app ID (API key) in the install snippet again. No other change to the snippet. | Point the deployment at the new Novus app. |
 | 2026-12-03 | `excalidraw-app/package.json`, `yarn.lock`, `excalidraw-app/index.tsx`, `excalidraw-app/fork/pendo-build.d.ts` (new file), `excalidraw-app/.gitignore` (new file), `.eslintignore`, `packages/excalidraw/global.d.ts` | Novus by Pendo build tracking. `@pendo/web-sdk` is a dev dependency for its `pendo` CLI only (the SDK still loads from the CDN snippet). `build:app` runs `pendo build create` before `vite build`, `build` runs `pendo build register` after it, and `pendo.initialize` receives the generated `buildId`. See "Novus build tracking". | Ties analytics to the exact deployed build. |
+| 2026-12-04 | `excalidraw-app/index.html`, `excalidraw-app/package.json` | Swap the Novus by Pendo app ID (API key) in the install snippet and in `build:pendo-register`. No other change to the snippet, `pendo.initialize`, or the build tracking wiring. | Point the deployment and its build registration at the new Novus app. |
 
 ## Known items to revisit
 
