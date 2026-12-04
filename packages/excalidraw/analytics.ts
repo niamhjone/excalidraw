@@ -87,6 +87,7 @@ export type PendoTrackEventName =
   | "ai_diagram_inserted"
   | "ai_diagram_to_code_generated"
   | "mermaid_diagram_inserted"
+  | "Mermaid diagram inserted"
   | "chart_inserted_from_spreadsheet"
   | "excalidraw_plus_export_completed"
   | "ai_usage_limit_reached"
