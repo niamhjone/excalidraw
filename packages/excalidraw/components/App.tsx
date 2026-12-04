@@ -10828,7 +10828,7 @@ class App extends React.Component<AppProps, AppState> {
     });
 
     if (imageFiles.length) {
-      trackPendoEvent("images_inserted", {
+      trackPendoEvent("Images inserted", {
         source,
         fileCount: imageFiles.length,
         successCount: positioned.length,
