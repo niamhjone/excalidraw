@@ -44,7 +44,7 @@ export const CustomColorList = ({
       {colors.map((c, i) => {
         const displayColor = applyDarkModeFilter(c, theme === THEME.DARK);
         return (
-          <button
+          <button data-novus-id="global-pick-a-recently-used-color"
             ref={color === c ? btnRef : undefined}
             tabIndex={-1}
             type="button"

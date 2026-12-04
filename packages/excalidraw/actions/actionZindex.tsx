@@ -39,7 +39,7 @@ export const actionSendBackward = register({
     !event.shiftKey &&
     event.code === CODES.BRACKET_LEFT,
   PanelComponent: ({ updateData, appState }) => (
-    <button
+    <button data-novus-id="global-send-selection-backward"
       type="button"
       className="zIndexButton"
       onClick={() => updateData(null)}
@@ -69,7 +69,7 @@ export const actionBringForward = register({
     !event.shiftKey &&
     event.code === CODES.BRACKET_RIGHT,
   PanelComponent: ({ updateData, appState }) => (
-    <button
+    <button data-novus-id="global-bring-selection-forward"
       type="button"
       className="zIndexButton"
       onClick={() => updateData(null)}
@@ -102,7 +102,7 @@ export const actionSendToBack = register({
         event.shiftKey &&
         event.code === CODES.BRACKET_LEFT,
   PanelComponent: ({ updateData, appState }) => (
-    <button
+    <button data-novus-id="global-send-selection-to-back"
       type="button"
       className="zIndexButton"
       onClick={() => updateData(null)}
@@ -140,7 +140,7 @@ export const actionBringToFront = register({
         event.shiftKey &&
         event.code === CODES.BRACKET_RIGHT,
   PanelComponent: ({ updateData, appState }) => (
-    <button
+    <button data-novus-id="global-bring-selection-to-front"
       type="button"
       className="zIndexButton"
       onClick={(event) => updateData(null)}
