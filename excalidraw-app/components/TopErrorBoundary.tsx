@@ -97,7 +97,7 @@ export class TopErrorBoundary extends React.Component<
             <Trans
               i18nKey="errorSplash.headingMain"
               button={(el) => (
-                <button onClick={() => window.location.reload()}>{el}</button>
+                <button data-novus-id="global-reload-after-a-crash" onClick={() => window.location.reload()}>{el}</button>
               )}
             />
           </div>
@@ -105,7 +105,7 @@ export class TopErrorBoundary extends React.Component<
             <Trans
               i18nKey="errorSplash.clearCanvasMessage"
               button={(el) => (
-                <button
+                <button data-novus-id="global-clear-the-canvas-and-reload-after-a-crash"
                   onClick={() => {
                     try {
                       localStorage.clear();
@@ -140,7 +140,7 @@ export class TopErrorBoundary extends React.Component<
               <Trans
                 i18nKey="errorSplash.openIssueMessage"
                 button={(el) => (
-                  <button onClick={() => this.createGithubIssue()}>{el}</button>
+                  <button data-novus-id="global-open-a-github-issue-after-a-crash" onClick={() => this.createGithubIssue()}>{el}</button>
                 )}
               />
             </div>

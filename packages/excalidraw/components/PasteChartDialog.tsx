@@ -97,7 +97,7 @@ const ChartPreviewBtn = (props: {
   const chartTypeLabel = getChartTypeLabel(props.chartType);
 
   return (
-    <button
+    <button data-novus-id="global-insert-a-chart-from-pasted-data"
       type="button"
       className="ChartPreview"
       aria-label={chartTypeLabel}
@@ -157,7 +157,7 @@ const PlainTextPreviewBtn = (props: {
   }, [props.rawText, theme]);
 
   return (
-    <button
+    <button data-novus-id="global-insert-pasted-data-as-plain-text"
       type="button"
       className="ChartPreview"
       aria-label={t("labels.chartType_plaintext")}

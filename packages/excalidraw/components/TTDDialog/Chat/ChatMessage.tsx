@@ -133,7 +133,7 @@ export const ChatMessage: React.FC<{
                   <p>{t("chat.errors.invalidDiagram")}</p>
                   <div className="chat-message__error-actions">
                     {onMermaidTabClick && (
-                      <button
+                      <button data-novus-id="global-fix-an-invalid-diagram-in-mermaid"
                         className="chat-message__error-link"
                         onClick={() => onMermaidTabClick(message)}
                         type="button"
@@ -142,7 +142,7 @@ export const ChatMessage: React.FC<{
                       </button>
                     )}
                     {onAiRepairClick && (
-                      <button
+                      <button data-novus-id="global-ask-the-ai-to-repair-a-diagram"
                         className="chat-message__error-link"
                         onClick={() => onAiRepairClick(message)}
                         disabled={rateLimitRemaining === 0}
@@ -168,7 +168,7 @@ export const ChatMessage: React.FC<{
       {message.type === "assistant" && !message.isGenerating && (
         <div className="chat-message__actions">
           {!message.error && onInsertMessage && (
-            <button
+            <button data-novus-id="global-insert-an-ai-response-into-the-canvas"
               className="chat-message__action"
               onClick={() => onInsertMessage(message)}
               type="button"
@@ -179,7 +179,7 @@ export const ChatMessage: React.FC<{
             </button>
           )}
           {onMermaidTabClick && message.content && (
-            <button
+            <button data-novus-id="global-view-an-ai-response-as-mermaid"
               className="chat-message__action"
               onClick={() => onMermaidTabClick(message)}
               type="button"
@@ -201,7 +201,7 @@ export const ChatMessage: React.FC<{
             </button>
           )}
           {message.errorType === "network" && onRetry && isLastMessage && (
-            <button
+            <button data-novus-id="global-retry-a-failed-ai-message"
               className={clsx("chat-message__action", { invisible: !canRetry })}
               onClick={() => onRetry(message)}
               type="button"
