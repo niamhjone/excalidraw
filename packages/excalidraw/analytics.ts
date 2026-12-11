@@ -108,7 +108,11 @@ export type PendoTrackEventName =
   | "element_type_converted"
   | "editor_action_performed"
   | "Web embed inserted"
-  | "Images inserted";
+  | "Images inserted"
+  | "bucket_fill_completed"
+  | "draw_to_shape_completed"
+  | "element_link_opened"
+  | "collab_image_upload_failed";
 
 export type PendoTrackEventProperties = Record<
   string,
