@@ -178,6 +178,7 @@ Add an entry here for every change on `deploy`, with the file(s) and the reason.
 | 2026-12-04 | `excalidraw-app/index.html`, `excalidraw-app/package.json` | Swap the Novus by Pendo app ID (API key) in the install snippet and in `build:pendo-register`. No other change to the snippet, `pendo.initialize`, or the build tracking wiring. | Point the deployment and its build registration at the new Novus app. |
 | 2026-12-09 | `excalidraw-app/index.html`, `excalidraw-app/package.json` | Swap the Novus by Pendo app ID (API key) in the install snippet and in `build:pendo-register` again. No other change to the snippet, `pendo.initialize`, or the build tracking wiring. | Point the deployment and its build registration at the new Novus app. |
 | 2026-12-09 | `packages/excalidraw/analytics.ts`, `packages/excalidraw/components/App.tsx` | `insertEmbeddableElement` and `insertImages` also send `Web embed inserted` and `Images inserted`, with the same properties as `embeddable_inserted` and `images_inserted`. | These are the track event names registered in Novus. The original names keep sending so existing metrics don't change. |
+| 2026-12-04 | `packages/excalidraw/components/TTDDialog/common.ts` | Swap `TTD_AGENT_ID`, the Pendo agent ID that every text-to-diagram `trackAgent` call (prompt, agent_response, and user_reaction) sends, to the ID of the "Excalidraw text to diagram chat" agent. No other change to the instrumentation. | Report the AI chat's agent analytics to the agent registered in the current Novus app. |
 
 ## Known items to revisit
 
