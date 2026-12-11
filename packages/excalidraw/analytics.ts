@@ -108,7 +108,8 @@ export type PendoTrackEventName =
   | "element_type_converted"
   | "editor_action_performed"
   | "Web embed inserted"
-  | "Images inserted";
+  | "Images inserted"
+  | "clipboard_content_pasted";
 
 export type PendoTrackEventProperties = Record<
   string,
