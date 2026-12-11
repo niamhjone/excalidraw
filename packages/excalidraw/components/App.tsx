@@ -8477,7 +8477,7 @@ class App extends React.Component<AppProps, AppState> {
 
     this.insertNewElement(element);
 
-    trackPendoEvent("embeddable_inserted", {
+    const embeddableInsertedProperties = {
       source,
       embedType: embedLink.type,
       provider: getUrlHostname(link),
@@ -8487,7 +8487,10 @@ class App extends React.Component<AppProps, AppState> {
       ),
       embedCount,
       hasURIError: embedLink.error instanceof URIError,
-    });
+    };
+    trackPendoEvent("embeddable_inserted", embeddableInsertedProperties);
+    // FORK: web embed added to the canvas, under the name registered in Pendo
+    trackPendoEvent("Web embed inserted", embeddableInsertedProperties);
 
     return element;
   };
@@ -10828,7 +10831,7 @@ class App extends React.Component<AppProps, AppState> {
     });
 
     if (imageFiles.length) {
-      trackPendoEvent("images_inserted", {
+      const imagesInsertedProperties = {
         source,
         fileCount: imageFiles.length,
         successCount: positioned.length,
@@ -10840,7 +10843,10 @@ class App extends React.Component<AppProps, AppState> {
           .join(","),
         totalSizeBytes: imageFiles.reduce((size, file) => size + file.size, 0),
         errorMessage: firstErrorMessage,
-      });
+      };
+      trackPendoEvent("images_inserted", imagesInsertedProperties);
+      // FORK: images placed on the canvas, under the name registered in Pendo
+      trackPendoEvent("Images inserted", imagesInsertedProperties);
     }
 
     this.setState({}, () => {
