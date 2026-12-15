@@ -157,7 +157,7 @@ const ElementLinkDialog = ({
       </div>
 
       <div className="ElementLinkDialog__actions">
-        <DialogActionButton
+        <DialogActionButton data-novus-id="global-cancel-linking-to-an-element"
           label={t("buttons.cancel")}
           onClick={() => {
             onClose?.();
