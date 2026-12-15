@@ -255,7 +255,7 @@ const CombinedShapeProperties = ({
         }}
       >
         <Popover.Trigger asChild>
-          <button
+          <button data-novus-id="global-open-the-stroke-style-popover-in-the-compact-panel"
             type="button"
             className={clsx("compact-action-button properties-trigger", {
               active: isOpen,
@@ -340,7 +340,7 @@ const CombinedArrowProperties = ({
         }}
       >
         <Popover.Trigger asChild>
-          <button
+          <button data-novus-id="global-open-the-arrow-properties-popover-in-the-compact-panel"
             type="button"
             className={clsx("compact-action-button properties-trigger", {
               active: isOpen,
@@ -437,7 +437,7 @@ const CombinedTextProperties = ({
         }}
       >
         <Popover.Trigger asChild>
-          <button
+          <button data-novus-id="global-open-the-text-properties-popover-in-the-compact-panel"
             type="button"
             className={clsx("compact-action-button properties-trigger", {
               active: isOpen,
@@ -522,7 +522,7 @@ const CombinedExtraActions = ({
         }}
       >
         <Popover.Trigger asChild>
-          <button
+          <button data-novus-id="global-open-the-more-actions-popover-in-the-compact-panel"
             type="button"
             className={clsx("compact-action-button properties-trigger", {
               active: isOpen,

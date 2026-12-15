@@ -198,7 +198,7 @@ const ImageExportModal = ({
         </div>
         <div className="ImageExportModal__preview__filename">
           {!nativeFileSystemSupported && (
-            <input
+            <input data-novus-id="global-edit-the-file-name-in-the-image-export-dialog"
               type="text"
               className="TextInput"
               value={projectName}
