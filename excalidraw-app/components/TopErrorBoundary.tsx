@@ -140,7 +140,7 @@ export class TopErrorBoundary extends React.Component<
               <Trans
                 i18nKey="errorSplash.openIssueMessage"
                 button={(el) => (
-                  <button onClick={() => this.createGithubIssue()}>{el}</button>
+                  <button data-novus-id="global-report-crash-on-github" onClick={() => this.createGithubIssue()}>{el}</button>
                 )}
               />
             </div>
