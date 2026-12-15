@@ -20,7 +20,7 @@ import type { MermaidToExcalidrawLibProps } from "./types";
 import type { AppClassProperties, BinaryFiles } from "../../types";
 
 /** Pendo agent analytics id of the text-to-diagram chat */
-export const TTD_AGENT_ID = "Rk09SrYqoy_OvJ985BK0mj9Wv6M";
+export const TTD_AGENT_ID = "8eTRR1ziO0SKq1ThmO1vBBoiW9A";
 
 export const resetPreview = ({
   canvasRef,
